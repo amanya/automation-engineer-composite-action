@@ -8,7 +8,7 @@ inputs:
 outputs:
   date-and-time:
     description: 'When it was executed'
-    value: ${{ steps.date-and-time-generator.outputs.daste-and-time }}
+    value: ${{ steps.date-and-time-generator.outputs.date-and-time }}
 runs:
   using: "composite"
   steps:
@@ -20,7 +20,7 @@ runs:
 
     - name: Date and time generator
       id: date-and-time-generator
-      run: date '+%d/%m/%Y %H:%M:%S'
+      run: echo "date-and-time=$(date '+%d/%m/%Y %H:%M:%S')" >> $GITHUB_OUTPUT
       shell: bash
 
     - name: Set GitHub Path
