@@ -21,6 +21,7 @@ runs:
     - name: Date and time generator
       id: date-and-time-generator
       run: date '+%d/%m/%Y %H:%M:%S'
+      shell: bash
 
     - name: Set GitHub Path
       run: echo "$GITHUB_ACTION_PATH" >> $GITHUB_PATH
