@@ -1,0 +1,33 @@
+name: 'Hello World'
+description: 'Say hello'
+inputs:
+  who-to-greet:
+    description: 'Name of the person to greet'
+    required: true
+    default: 'Saviour'
+outputs:
+  date-and-time:
+    description: 'When it was executed'
+    value: ${{ steps.date-and-time-generator.outputs.daste-and-time }}
+runs:
+  using: "composite"
+  steps:
+    - name: Greet
+      run: echo "Hello $INPUT_WHO_TO_GREET."
+      shell: bash
+      env:
+        INPUT_WHO_TO_GREET: ${{ inputs.who-to-greet }}
+
+    - name: Date and time generator
+      id: date-and-time-generator
+      run: date '+%d/%m/%Y %H:%M:%S'
+
+    - name: Set GitHub Path
+      run: echo "$GITHUB_ACTION_PATH" >> $GITHUB_PATH
+      shell: bash
+      env:
+        GITHUB_ACTION_PATH: ${{ github.action_path }}
+
+    - name: Run hello.sh
+      run: hello.sh
+      shell: bash
